@@ -1,0 +1,20 @@
+# Yuzusoft character-voice TTS (unofficial fan model)
+
+> Yuzusoft (柚子社 / ゆずソフト) character-voice TTS: 3 voices — Hitachi Mako (常陆茉子, `mako`), Lena Liechtenauer (蕾娜·列支敦瑙尔, `lena`) from *Senren * Banka* (千恋*万花), and Arihara Nanami (在原七海, `nanami`) from *RIDDLE JOKER*. They speak Japanese, Mandarin Chinese, and English with no reference audio, support natural-language emotion/style `instruct`, and retain the upstream CustomVoice preset voices. Built on Qwen3-TTS-12Hz-1.7B-CustomVoice with full fp32 fine-tuning and Dual-Track streaming augmentation. Unofficial fan project, not affiliated with Yuzusoft (ゆずソフト), NekoNyan, Hikari Field, or the voice cast.
+
+**Install and run:**
+- `pip install qwen-tts` (requires `transformers==4.57.3`).
+- Load from `teemola/yuzusoft-qwen3-tts-1.7b` with `subfolder="arm_c1_emo_checkpoint-step-728"` (recommended, +397 vetted Japanese emotion instructions) or `subfolder="arm_c1_checkpoint-step-728"` (baseline without heroine emotion instructions).
+- Call `generate_custom_voice(text=..., speaker="mako" | "lena" | "nanami", language="Japanese" | "Chinese" | "English", instruct=...)`.
+- Always pass `language` explicitly to keep Mandarin and English free of Japanese accent.
+- From mainland China, set `HF_ENDPOINT=https://hf-mirror.com`.
+
+**Rules for outputs:** AI-generated audio must be labelled as AI-generated (required in mainland China since 2025-09-01). No commercial use and no impersonation of the voice cast or studios. The model is taken down on rights-holder or cast request.
+
+## Contents
+- [Model card (Hugging Face)](https://huggingface.co/teemola/yuzusoft-qwen3-tts-1.7b): speaker ids, Chinese/Japanese names, emotion instructions, evaluation, limitations, rights
+- [README (English)](README.md) · [简体中文说明](README.zh-CN.md)
+- [Evaluation results](eval/EVAL_RESULTS.md): single-variable Arm C1 vs Arm C1+Emo comparison across 6 checkpoints (Ep 1.0 / 1.5 / 2.0)
+- [Fine-tuning fixes & Dual-Track training](docs/qwen3-tts-finetuning-fixes.md): 4 upstream `sft_12hz.py` bug fixes + CustomVoice preset preservation + Dual-Track (`lead <= 24`) streaming alignment
+- [Training environment backup](docs/environment-backup.md): AutoDL image snapshot, Dockerfile, 90-second `uv` bootstrap, ModelScope resume downloader, low-RAM Xet uploader
+- [Dataset aggregate summary](training_data/DATASET_SUMMARY.json) and [emotion instruction schema](training_data/emo_instruct_schema.json) (no game audio or transcripts)

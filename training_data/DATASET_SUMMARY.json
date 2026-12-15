@@ -1,0 +1,191 @@
+{
+  "project": "yuzusoft-tts",
+  "base_model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "note": "Aggregate data counts and training mix only. Game audio and per-clip transcripts are deliberately omitted.",
+  "target_speakers": {
+    "mako": {
+      "row": 3020,
+      "name_ja": "常陸茉子",
+      "name_zh": "常陆茉子",
+      "name_en": "Hitachi Mako",
+      "game": "Senren * Banka (千恋*万花)",
+      "cv": "小鳥居夕花",
+      "raw_clips": 3231,
+      "s01_kept_clips": 2955,
+      "s01_drop_flags": {
+        "empty_punct": 47,
+        "too_short_<1s": 61,
+        "fx_bandpass_or_muffled": 69,
+        "pure_nonlex": 26,
+        "fx_closed_space_reverb": 102,
+        "fx_sine_bleep": 5,
+        "low_snr": 2,
+        "too_long_>16s": 4,
+        "dual_speaker": 1,
+        "censor_bleep_symbol": 1
+      },
+      "s02_kept_clips": 2792,
+      "s02_kept_hours": 3.62,
+      "s02_drop_reasons": {
+        "dual_asr_mismatch": 127,
+        "echo_monologue_reverb": 38
+      },
+      "splits": {
+        "train": {
+          "clips": 2351,
+          "hours": 3.082
+        },
+        "val": {
+          "clips": 220,
+          "hours": 0.252
+        },
+        "test": {
+          "clips": 221,
+          "hours": 0.291
+        }
+      },
+      "emo_instruct_train_clips": 125
+    },
+    "lena": {
+      "row": 3021,
+      "name_ja": "レナ・リヒテナウアー",
+      "name_zh": "蕾娜·列支敦瑙尔",
+      "name_en": "Lena Liechtenauer",
+      "game": "Senren * Banka (千恋*万花)",
+      "cv": "沢澤砂羽",
+      "raw_clips": 2466,
+      "s01_kept_clips": 2305,
+      "s01_drop_flags": {
+        "too_short_<1s": 41,
+        "fx_bandpass_or_muffled": 70,
+        "empty_punct": 36,
+        "pure_nonlex": 6,
+        "fx_closed_space_reverb": 32,
+        "fx_sine_bleep": 2,
+        "dual_speaker": 1
+      },
+      "s02_kept_clips": 2105,
+      "s02_kept_hours": 2.77,
+      "s02_drop_reasons": {
+        "dual_asr_mismatch": 146,
+        "echo_monologue_reverb": 56
+      },
+      "splits": {
+        "train": {
+          "clips": 1756,
+          "hours": 2.31
+        },
+        "val": {
+          "clips": 163,
+          "hours": 0.226
+        },
+        "test": {
+          "clips": 186,
+          "hours": 0.23
+        }
+      },
+      "emo_instruct_train_clips": 154
+    },
+    "nanami": {
+      "row": 3022,
+      "name_ja": "在原七海",
+      "name_zh": "在原七海",
+      "name_en": "Arihara Nanami",
+      "game": "RIDDLE JOKER",
+      "cv": "石原舞",
+      "raw_clips": 2625,
+      "s01_kept_clips": 2497,
+      "s01_drop_flags": {
+        "too_short_<1s": 59,
+        "pure_nonlex": 20,
+        "fx_bandpass_or_muffled": 33,
+        "empty_punct": 27,
+        "too_long_>16s": 11,
+        "dual_speaker": 2,
+        "low_snr": 2
+      },
+      "s02_kept_clips": 2360,
+      "s02_kept_hours": 3.34,
+      "s02_drop_reasons": {
+        "dual_asr_mismatch": 137
+      },
+      "splits": {
+        "train": {
+          "clips": 2000,
+          "hours": 2.852
+        },
+        "val": {
+          "clips": 179,
+          "hours": 0.243
+        },
+        "test": {
+          "clips": 181,
+          "hours": 0.241
+        }
+      },
+      "emo_instruct_train_clips": 118
+    }
+  },
+  "frozen_ja_totals": {
+    "raw_clips": 8322,
+    "s01_kept_clips": 7757,
+    "s02_kept_clips": 7257,
+    "s02_kept_hours": 9.726,
+    "train_clips": 6107,
+    "val_clips": 562,
+    "test_clips": 588,
+    "split_unit": "game+scene (zero scene overlap across train/val/test)"
+  },
+  "training_mix": {
+    "total_train_clips": 8717,
+    "total_val_clips": 627,
+    "by_language": {
+      "japanese": 6289,
+      "chinese": 1843,
+      "english": 585
+    },
+    "components": {
+      "target_ja_train": {
+        "clips": 6107,
+        "speakers": {
+          "mako": 2351,
+          "lena": 1756,
+          "nanami": 2000
+        }
+      },
+      "in_voice_gated_pseudo_zh": {
+        "clips": 312,
+        "speakers": {
+          "mako": 100,
+          "lena": 115,
+          "nanami": 97
+        },
+        "generator": "Qwen3-TTS-12Hz-1.7B-Base with locked speaker vectors + ASR/identity/accent gates"
+      },
+      "preset_multilingual_instruct_replay_R": {
+        "clips": 506,
+        "speakers": {
+          "ono_anna": 182,
+          "vivian": 154,
+          "serena": 98,
+          "ryan": 72
+        },
+        "generator": "On-policy Qwen3-TTS-12Hz-1.7B-CustomVoice"
+      },
+      "native_replay_aishell3_zh": {
+        "train_clips": 1279,
+        "val_clips": 44,
+        "aux_speakers": 30
+      },
+      "native_replay_librittsr_en": {
+        "train_clips": 513,
+        "val_clips": 21,
+        "aux_speakers": 25
+      }
+    },
+    "arm_comparison": {
+      "arm_c1": "Baseline: all 6,107 heroine JA rows have instruct=''; 506 preset R-set rows retain multilingual instructs.",
+      "arm_c1_emo": "Single-variable treatment: identical 8,717 rows and audio; 397 Stage-2 vetted heroine JA rows receive Japanese emotion instructs (1x natural occurrence, no oversampling, trainer instruct_dropout=0.30)."
+    }
+  }
+}

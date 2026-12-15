@@ -1,0 +1,140 @@
+{
+  "policy": {
+    "stage2_keep_prob_threshold": 0.65,
+    "min_label_clips_cross_speaker": 4,
+    "min_label_scenes_cross_speaker": 3,
+    "oversampling": "NONE (1x natural occurrence only)",
+    "instruct_dropout_in_trainer": 0.3,
+    "non_assigned_clean_audio_fate": "kept as no-instruct training data (100% timbre preserved)"
+  },
+  "total_annotated_train_clips": 397,
+  "by_speaker": {
+    "lena": 154,
+    "mako": 125,
+    "nanami": 118
+  },
+  "active_categories": 13,
+  "categories": {
+    "cheerful": {
+      "instruct_ja": "明るく弾むように、笑みを浮かべて嬉しそうに話す",
+      "total_clips": 92,
+      "by_speaker": {
+        "mako": 6,
+        "lena": 84,
+        "nanami": 2
+      }
+    },
+    "gentle_intimate": {
+      "instruct_ja": "優しく穏やかに寄り添うような、柔らかい声で話す",
+      "total_clips": 29,
+      "by_speaker": {
+        "mako": 6,
+        "lena": 12,
+        "nanami": 11
+      }
+    },
+    "worried_concerned": {
+      "instruct_ja": "相手を気遣い、少し心配そうに話す",
+      "total_clips": 14,
+      "by_speaker": {
+        "mako": 4,
+        "lena": 1,
+        "nanami": 9
+      }
+    },
+    "curious_confused": {
+      "instruct_ja": "不思議そうに首を傾げながら、興味津々に尋ねる口調で話す",
+      "total_clips": 7,
+      "by_speaker": {
+        "mako": 3,
+        "lena": 2,
+        "nanami": 2
+      }
+    },
+    "shy_happy": {
+      "instruct_ja": "少し照れながらも、嬉しさを隠せない柔らかな声で話す",
+      "total_clips": 51,
+      "by_speaker": {
+        "mako": 24,
+        "lena": 7,
+        "nanami": 20
+      }
+    },
+    "coquettish_clingy": {
+      "instruct_ja": "甘えてねだるように、甘い声で話す",
+      "total_clips": 8,
+      "by_speaker": {
+        "mako": 3,
+        "lena": 4,
+        "nanami": 1
+      }
+    },
+    "jealous_pouty": {
+      "instruct_ja": "ヤキモチを焼いて少し拗ねたように、ふくれっ面で話す",
+      "total_clips": 6,
+      "by_speaker": {
+        "mako": 2,
+        "lena": 0,
+        "nanami": 4
+      }
+    },
+    "vulnerable_sad": {
+      "instruct_ja": "寂しそうに落ち込んで、今にも泣き出しそうな弱い声で話す",
+      "total_clips": 7,
+      "by_speaker": {
+        "mako": 1,
+        "lena": 1,
+        "nanami": 5
+      }
+    },
+    "teasing_smug": {
+      "instruct_ja": "少し意地悪にからかうように、楽しげな含み笑いで話す",
+      "total_clips": 37,
+      "by_speaker": {
+        "mako": 16,
+        "lena": 7,
+        "nanami": 14
+      }
+    },
+    "exasperated_tsukkomi": {
+      "instruct_ja": "呆れたように軽くため息をついて、ツッコむように話す",
+      "total_clips": 12,
+      "by_speaker": {
+        "mako": 5,
+        "lena": 1,
+        "nanami": 6
+      }
+    },
+    "surprised_shocked": {
+      "instruct_ja": "とても驚いて、びっくりした声で話す",
+      "total_clips": 38,
+      "by_speaker": {
+        "mako": 7,
+        "lena": 18,
+        "nanami": 13
+      }
+    },
+    "anxious_flustered": {
+      "instruct_ja": "とても焦って慌てふためいたように、早口で必死に話す",
+      "total_clips": 77,
+      "by_speaker": {
+        "mako": 33,
+        "lena": 13,
+        "nanami": 31
+      }
+    },
+    "tense_serious": {
+      "instruct_ja": "切迫した危機の中で声を張り詰め、緊張感たっぷりに話す",
+      "total_clips": 19,
+      "by_speaker": {
+        "mako": 15,
+        "lena": 4,
+        "nanami": 0
+      }
+    }
+  },
+  "unused_in_final_filter": [
+    "angry_stern",
+    "solemn_determined"
+  ]
+}

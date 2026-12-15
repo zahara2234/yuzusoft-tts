@@ -1,0 +1,29 @@
+# Local data, audio, and model weights (never commit copyrighted voice lines or large binaries)
+work/
+eval_cloud/
+models/
+runs/
+wav24k/
+*.wav
+*.ogg
+*.flac
+*.mp3
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.tar
+*.tar.gz
+*.zip
+*.jsonl
+!eval/arm_c1_val_log.jsonl
+!eval/arm_c1_emo_val_log.jsonl
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.env
+*.log

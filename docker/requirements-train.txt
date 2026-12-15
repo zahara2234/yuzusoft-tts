@@ -1,0 +1,31 @@
+# Verified training & evaluation stack (NVIDIA H800/A800/H100, Python 3.12, CUDA 12.4)
+# IMPORTANT: Install PyTorch 2.5.1+cu124 FIRST (or use base image pytorch:2.5.1-cuda12.4-cudnn9-devel),
+# then install qwen-tts with --no-deps or pin torch/torchaudio so pip does NOT upgrade to incompatible CUDA wheels.
+
+transformers==4.57.3
+tokenizers==0.22.2
+accelerate>=1.2.0
+safetensors>=0.4.5
+qwen-tts==0.1.1
+
+# Audio & loudness / prosody
+soundfile>=0.12.1
+librosa>=0.10.2
+soxr>=0.5.0
+scipy>=1.13.0
+pyloudnorm>=0.1.1
+pydub>=0.25.1
+numpy>=1.26.4,<2.3
+
+# ASR evaluation & pseudo-ZH gating
+faster-whisper>=1.1.0
+ctranslate2>=4.5.0
+onnxruntime>=1.19.0
+
+# Hub, fast downloads & low-memory Xet uploads
+huggingface_hub>=1.0.0
+hf_xet>=1.1.0
+hf_transfer>=0.1.9
+modelscope>=1.25.0
+requests>=2.32.0
+tqdm>=4.66.0

@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this code or the model, please cite it as below."
+type: software
+title: "Yuzusoft character voices (Hitachi Mako, Lena Liechtenauer, Arihara Nanami): cross-lingual Qwen3-TTS CustomVoice fine-tuning code"
+authors:
+  - alias: teemola
+url: "https://huggingface.co/teemola/yuzusoft-qwen3-tts-1.7b"
+license: Apache-2.0
+version: "v1.0"
+date-released: "2026-12-15"
+abstract: >-
+  Code, evaluation records, and reproducible cloud training environment for an unofficial,
+  fan-made Yuzusoft character-voice text-to-speech model covering three heroines —
+  Hitachi Mako (常陸茉子) and Lena Liechtenauer (レナ・リヒテナウアー) from Senren * Banka
+  and Arihara Nanami (在原七海) from RIDDLE JOKER — speaking Japanese, Mandarin Chinese,
+  and English with emotion/style instruction support and Dual-Track streaming alignment
+  on Qwen3-TTS-12Hz-1.7B-CustomVoice.
+keywords:
+  - text-to-speech
+  - Qwen3-TTS
+  - CustomVoice
+  - fine-tuning
+  - character voice
+  - Yuzusoft
+  - Senren Banka
+  - RIDDLE JOKER
+  - cross-lingual TTS
+  - emotion control
+  - dual-track streaming
+references:
+  - type: article
+    title: "Qwen3-TTS Technical Report"
+    authors:
+      - name: "Qwen Team"
+    journal: "arXiv preprint arXiv:2601.15621"
+    year: 2026
+  - type: software
+    title: "Makise Kurisu & BanG Dream! / Tricolour Lovestory Qwen3-TTS fine-tuning recipe"
+    authors:
+      - alias: starrydark
+    url: "https://github.com/starryark/bangdream-tts"
+    year: 2026
